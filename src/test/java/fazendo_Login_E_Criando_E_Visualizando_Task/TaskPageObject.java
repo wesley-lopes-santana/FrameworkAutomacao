@@ -7,7 +7,7 @@ import org.openqa.selenium.By;
 import utilidades.Utilidades;
 
 public class TaskPageObject extends Utilidades {
-	
+
 	private By btnSignUpNow = By.id("signup");
 	private By cmpNome = By.name("name");
 	private By cmpLogin = By.name("login");
@@ -20,98 +20,101 @@ public class TaskPageObject extends Utilidades {
 	private By btnSaveTarefa = By.xpath("//*[contains(text(),'Save')]");
 	private By comboStatus = By.name("done");
 	private By cmpValidarTarefa = By.xpath("//span[@class='title']");
-	String tituloDaTarefa = "a";
+	String tituloDaTarefa;
+	private By cmpDataLimite = By.name("date");
+	private By btnFecharDataLimite = By.xpath("//*[@data-close='true']");
+	private By btnClicaOpcaoHoje = By.xpath("//*[@class='btn-flat picker__today waves-effect']");
+	private By cmpTmpLimite = By.name("time");
+	private By btnFecharTempoLimite = By.xpath("//*[@class='btn-flat picker__close'][2]");
 
 	public void acessarPaginaInicialDoSite() {
 		servicos.Driver.getInstance();
 	}
 
 	public void clicarBotaoSignUpNow() {
-		clicar(this.btnSignUpNow);	
+		esperarAteElementoEstarClicavel(this.btnSignUpNow);
+		clicar(this.btnSignUpNow);
 	}
 
-	public void preencherNome(String nome){
-		limpaEInsereTextoWait(nome, cmpNome);
+	public void preencherNome(String nome) {
+		limpaEInsereTexto(nome, cmpNome);
 	}
 
-	public void preencherLoginDesejado(String login) {
-		limpaEInsereTextoWait(login, cmpLogin);		
+	public void preencherLoginRandom() {
+		String loginRandom = geraStringRandomica(10);
+		limpaEInsereTexto(loginRandom, cmpLogin);
 	}
+
 	public void preencherSenhaDesejada(String password) {
-		limpaEInsereTextoWait(password,cmpPassword);
+		limpaEInsereTexto(password, cmpPassword);
 	}
 
 	public void clicarSaveCadastro() {
 		clicar(this.btnSaveCadastro);
-		espera(1000);	
+		espera(2000);
 	}
-	
+
 	public void validandoCadastro() {
 		try {
-			if(acharElemento(btnAdicionarNovaTarefa).isDisplayed()) {
+			if (acharElemento(btnAdicionarNovaTarefa).isDisplayed()) {
 				System.out.println("Cadastro Realizado");
 			}
-		}
-		catch (Exception cadastroNegado) {
+		} catch (Exception cadastroNegado) {
 			System.out.println("Cadastro já existente! Informe novos dados ou faça o login...");
 		}
 	}
 
 	public void clicarBtnAdicionarNovaTarefa() {
-		espera(3000);
+		esperarAteElementoEstarClicavel(this.btnAdicionarNovaTarefa);
 		clicar(this.btnAdicionarNovaTarefa);
 	}
 
 	public void clicarAddTask() {
-		espera(1000);
+		esperarAteElementoEstarClicavel(this.addAtask);
 		clicar(this.addAtask);
-		
-	}
 
+	}
 	public void informarOTituloDaTarefa(String titleOfThisTask) {
-		limpaEInsereTextoWait(titleOfThisTask, this.cmpTituloTask);
-		tituloDaTarefa = acharElemento(this.cmpTituloTask).getText();
-		System.out.println(tituloDaTarefa);
-		System.out.print(tituloDaTarefa);
-		System.out.println("é para mostrar algo");
+		esperarAteElementoEstarClicavel(this.cmpTituloTask);
+		limpaEInsereTexto(titleOfThisTask, this.cmpTituloTask);
+		this.tituloDaTarefa = titleOfThisTask;
 	}
-	public void informarDataLimite() {
-		 espera(10000);		
-		}
 
-		public void informarTempoLimite() {
-			espera(10000);		
-		}
-	public void contarDetalhesDaTarefa(String tellUsMoreAboutIt) {
-		limpaEInsereTextoWait(tellUsMoreAboutIt, this.cmpContarDetalhes);
-		
+	public void informarDataLimite() {
+		acharElemento(cmpDataLimite).click();
+		clicar(this.btnClicaOpcaoHoje);
+		clicar(this.btnFecharDataLimite);
 	}
-	
+
+	public void informarTempoLimite() {
+		clicar(this.cmpTmpLimite);
+		clicar(this.btnFecharTempoLimite);
+	}
+
+	public void contarDetalhesDaTarefa() {
+		String contarDetalhesRandom = geraStringRandomica(40);
+		limpaEInsereTexto(contarDetalhesRandom, cmpContarDetalhes);
+
+	}
+
 	public void informaStatusDaTarefa(String itsDone) {
 		scroll(this.comboStatus);
-		espera(3000);
-		selecionarComboPorTextoVisivel(comboStatus, itsDone);	
-		espera(3000);
+		espera(1500);
+		selecionarComboPorTextoVisivel(comboStatus, itsDone);
 	}
+
 	public void clicarSaveTarefa() {
 		clicar(this.btnSaveTarefa);
-		
+
 	}
 
 	public void validoMinhaTarefa() {
+		esperarAteElementoEstarClicavel(this.cmpValidarTarefa);
 		espera(1000);
 		String nomeDaTarefaValidacao = acharElemento(this.cmpValidarTarefa).getText();
-		System.out.println(nomeDaTarefaValidacao);
-		try {
-			if(nomeDaTarefaValidacao == tituloDaTarefa) {
-				assertTrue(true);
-			}
-			
-		} catch (Exception e) {
-			System.out.println("Problema na Validação");
-			assertTrue(false);
-		}
-		
+		System.out.println("campo titulo da tarefa: " + tituloDaTarefa);
+		System.out.println("campo título da tarefa no 'My tasks' para validação final: " + nomeDaTarefaValidacao);
+		assertTrue(nomeDaTarefaValidacao.equals(tituloDaTarefa));
 	}
 
 }
