@@ -33,7 +33,12 @@ public class Utilidades extends Driver {
 	public static void clicar(By elemento) {
 		acharElemento(elemento).click();
 	}
-
+	
+	/**
+	 * método de espera implícita até o elemento estar clicável
+	 * 
+	 * @param elemento
+	 */
 	public void esperarAteElementoEstarClicavel(By elemento) {
 		wait.until(ExpectedConditions.elementToBeClickable(elemento));
 	}

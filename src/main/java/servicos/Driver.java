@@ -9,19 +9,7 @@ public class Driver {
 	
 	public static WebDriver getInstance() {
 		if (driver == null) {
-			//configurações google chrome
-//			String caminhoDriverChrome = System.getProperty("user.dir") + "\\src\\main\\recursos\\chromedriver\\chromedriver.exe";
-//			System.setProperty("webdriver.chrome.driver", caminhoDriverChrome);
-//			driver = new ChromeDriver();
-			
-//			driver.manage().window().maximize();
-			
-			//configurações internet explorer
-//			String caminhoDriverIE = System.getProperty("user.dir") + "\\src\\main\\recursos\\iedriver\\IEDriverServer.exe";
-//			System.setProperty("webdriver.ie.driver", caminhoDriverIE);
-//			driver = new InternetExplorerDriver();
-			
-			//configurações geckodriver
+			//configurações Firefox
 			String caminhoDriverGecko = System.getProperty("user.dir") + "\\src\\main\\recursos\\geckodriver\\geckodriver.exe";
 			System.setProperty("webdriver.gecko.driver", caminhoDriverGecko);
 			driver = new FirefoxDriver();

@@ -20,12 +20,12 @@ public class TaskPageObject extends Utilidades {
 	private By btnSaveTarefa = By.xpath("//*[contains(text(),'Save')]");
 	private By comboStatus = By.name("done");
 	private By cmpValidarTarefa = By.xpath("//span[@class='title']");
-	String tituloDaTarefa;
 	private By cmpDataLimite = By.name("date");
 	private By btnFecharDataLimite = By.xpath("//*[@data-close='true']");
 	private By btnClicaOpcaoHoje = By.xpath("//*[@class='btn-flat picker__today waves-effect']");
 	private By cmpTmpLimite = By.name("time");
 	private By btnFecharTempoLimite = By.xpath("//*[@class='btn-flat picker__close'][2]");
+	String tituloDaTarefa;
 
 	public void acessarPaginaInicialDoSite() {
 		servicos.Driver.getInstance();
@@ -114,7 +114,12 @@ public class TaskPageObject extends Utilidades {
 		String nomeDaTarefaValidacao = acharElemento(this.cmpValidarTarefa).getText();
 		System.out.println("campo titulo da tarefa: " + tituloDaTarefa);
 		System.out.println("campo título da tarefa no 'My tasks' para validação final: " + nomeDaTarefaValidacao);
-		assertTrue(nomeDaTarefaValidacao.equals(tituloDaTarefa));
+		try {
+			assertTrue(nomeDaTarefaValidacao.equals(tituloDaTarefa));
+		} catch (Exception e) {
+			assertTrue(false);
+		}
+		
 	}
 
 }
