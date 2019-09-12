@@ -74,10 +74,11 @@ public class TaskPageObject extends Utilidades {
 		clicar(this.addAtask);
 
 	}
-	public void informarOTituloDaTarefa(String titleOfThisTask) {
+	public String informarOTituloDaTarefa(String titleOfThisTask) {
 		esperarAteElementoEstarClicavel(this.cmpTituloTask);
 		limpaEInsereTexto(titleOfThisTask, this.cmpTituloTask);
 		this.tituloDaTarefa = titleOfThisTask;
+		return tituloDaTarefa;
 	}
 
 	public void informarDataLimite() {
